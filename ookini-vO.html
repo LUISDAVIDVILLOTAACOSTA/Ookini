@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ookini | Café del barrio</title>
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --primary-navy: #0F2027;
+            --accent-blue: #203A43;
+            --highlight-blue: #2C5364;
+            --soft-cream: #F9F8F6;
+            --warm-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-muted: #666666;
+            --gold-accent: #C5A059;
+            --font-main: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--soft-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        header {
+            background-color: var(--primary-navy);
+            color: var(--warm-white);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--warm-white);
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            display: block;
+            font-weight: 300;
+            color: var(--gold-accent);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+
+        .btn-nav {
+            background-color: var(--gold-accent);
+            color: var(--primary-navy) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 32, 39, 0.85), rgba(15, 32, 39, 0.85)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: var(--warm-white);
+            text-align: center;
+            padding: 7rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #E0E0E0;
+            font-weight: 300;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--gold-accent);
+            color: var(--primary-navy);
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            background-color: #d4af63;
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 4.5rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1rem;
+        }
+
+        /* --- CONCEPTO / ORIGEN --- */
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .story-text p {
+            margin-bottom: 1rem;
+            color: #444;
+        }
+
+        .highlight-box {
+            background-color: var(--primary-navy);
+            color: var(--warm-white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold-accent);
+        }
+
+        .highlight-box h3 {
+            color: var(--gold-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- MÉTODOS Y MENÚ --- */
+        .grid-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--warm-white);
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            padding: 1.8rem;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .badge-reserva {
+            background-color: #E3F2FD;
+            color: #0D47A1;
+        }
+
+        .badge-walkin {
+            background-color: #E8F5E9;
+            color: #1B5E20;
+        }
+
+        .badge-cata {
+            background-color: #FFF3E0;
+            color: #E65100;
+        }
+
+        .card h3 {
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .card .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SECCIÓN DE RESERVAS --- */
+        .reservation-section {
+            background-color: var(--primary-navy);
+            color: var(--warm-white);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .reservation-section .section-title {
+            color: var(--warm-white);
+        }
+
+        .reservation-section .section-subtitle {
+            color: #B0BEC5;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: #E0E0E0;
+        }
+
+        .form-group input, 
+        .form-group select {
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--accent-blue);
+            background-color: #1A2F38;
+            color: var(--warm-white);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+        }
+
+        .info-note {
+            font-size: 0.85rem;
+            color: #B0BEC5;
+            margin-top: 0.2rem;
+        }
+
+        .btn-submit {
+            background-color: var(--gold-accent);
+            color: var(--primary-navy);
+            padding: 1rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #d4af63;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0A151A;
+            color: #888;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header>
+        <div class="logo">
+            OOKINI
+            <span>おおきに • KYOTO DRIP</span>
+        </div>
+        <nav>
+            <a href="#historia">Origen</a>
+            <a href="#metodos">Métodos</a>
+            <a href="#reservar" class="btn-nav">Reservar</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Ritual, Calma y Café de Especialidad</h1>
+        <p>Inspirados en la tradición cafetera de Kioto. Una experiencia exclusiva de extracción lenta preparada con dedicación.</p>
+        <a href="#reservar" class="btn-cta">RESERVAR MI EXPEDIENTE / TAZA</a>
+    </section>
+
+    <!-- CONCEPTO Y ORIGEN -->
+    <section id="historia">
+        <h2 class="section-title">El Origen de Ookini</h2>
+        <p class="section-subtitle">Gratitud en cada gota</p>
+        
+        <div class="story-container">
+            <div class="story-text">
+                <p><strong>"Ookini" (おおきに)</strong> es la forma tradicional de decir <em>"Gracias"</em> en la región de Kansai, Japón, cuyo corazón cultural late en la histórica ciudad de Kioto.</p>
+                <p>Fue precisamente en Kioto donde nació el icónico método <strong>Kyoto Drip</strong>, una técnica de extracción en frío gota a gota que requiere paciencia, precisión y un profundo respeto por el grano de café.</p>
+                <p>En Ookini honramos este proceso pausado. No buscamos la prisa de la rutina diaria, sino brindar un momento de pausa y gratitud a través de tazas preparadas de forma metódica y artesanal.</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Filosofía de Servicio</h3>
+                <p>Para garantizar el máximo nivel de detalle en cada preparación, limitamos nuestro servicio de métodos complejos a solo <strong>50 tazas al día por reserva</strong>, con un máximo estricto de <strong>2 tazas por persona</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÉTODOS Y EXPERIENCIAS -->
+    <section id="metodos">
+        <h2 class="section-title">Nuestras Preparaciones</h2>
+        <p class="section-subtitle">Elige entre nuestras experiencias reservadas o nuestra opción directa</p>
+
+        <div class="grid-methods">
+            <!-- Kyoto Drip -->
+            <div class="card">
+                <span class="card-badge badge-reserva">Con Reserva</span>
+                <h3>Kyoto Drip</h3>
+                <div class="price">$7</div>
+                <p>Nuestra insignia. Extracción gota a gota realizada durante horas. Bebida de cuerpo sedoso, baja acidez y notas complejas.</p>
+            </div>
+
+            <!-- V60 -->
+            <div class="card">
+                <span class="card-badge badge-reserva">Con Reserva</span>
+                <h3>V60</h3>
+                <div class="price">$5</div>
+                <p>Filtrado de vertido manual que resalta la acidez brillante, la dulzura natural y las notas florales o frutales del grano.</p>
+            </div>
+
+            <!-- Siphon -->
+            <div class="card">
+                <span class="card-badge badge-reserva">Con Reserva</span>
+                <h3>Siphon Japones</h3>
+                <div class="price">$8</div>
+                <p>Espectacular método al vacío que combina inmersión y filtrado. Produce una taza extraordinariamente limpia y aromática.</p>
+            </div>
+
+            <!-- Prensa Francesa -->
+            <div class="card">
+                <span class="card-badge badge-walkin">Sin Reserva (Walk-in)</span>
+                <h3>Prensa Francesa</h3>
+                <div class="price">$3</div>
+                <p>Extracción por inmersión total. Taza de gran cuerpo y textura aceitosa. Disponible sin reserva previa hasta agotar existencias del día.</p>
+            </div>
+
+            <!-- Cata Semanal -->
+            <div class="card" style="grid-column: span 1 / -1;">
+                <span class="card-badge badge-cata">Evento Especial</span>
+                <h3>Cata Semanal de Especialidad</h3>
+                <div class="price">$25 / persona</div>
+                <p>Una sesión guiada de degustación de varietales y orígenes exclusivos. Incluye varias muestras y explicación de perfiles de sabor. <strong>Solo 8 cupos por semana.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE RESERVAS -->
+    <section id="reservar">
+        <div class="reservation-section">
+            <h2 class="section-title">Reserva tu Experiencia</h2>
+            <p class="section-subtitle">Asegura tu cupo. Recuerda el límite diario para mantener la calidad de cada preparación.</p>
+
+            <form class="booking-form" id="reservaForm">
+                <div class="form-group">
+                    <label for="tipoReserva">Tipo de Experiencia</label>
+                    <select id="tipoReserva" required onchange="actualizarOpciones()">
+                        <option value="metodo">Método de Filtrado Lento (V60, Kyoto Drip, Siphon)</option>
+                        <option value="cata">Cata Semanal ($25/persona)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="grupoMetodos">
+                    <label for="metodoSeleccionado">Selecciona el Método</label>
+                    <select id="metodoSeleccionado">
+                        <option value="Kyoto Drip ($7)">Kyoto Drip — $7</option>
+                        <option value="V60 ($5)">V60 — $5</option>
+                        <option value="Siphon ($8)">Siphon — $8</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cantidad" id="labelCantidad">Número de Tazas (Máximo 2 por persona):</label>
+                    <input type="number" id="cantidad" min="1" max="2" value="1" required>
+                    <span class="info-note" id="notaCantidad">Límite diario global: 50 tazas por jornada.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha de Visita</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Tu nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contacto">Teléfono / WhatsApp</label>
+                    <input type="tel" id="contacto" placeholder="+57 300 000 0000" required>
+                </div>
+
+                <button type="submit" class="btn-submit">CONFIRMAR RESERVA</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Ookini Speciality Coffee</strong> — Kioto Concept</p>
+        <p>Abierto de Martes a Domingo | Servicio Prensa Francesa disponible sin reserva.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">© 2026 Ookini. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- LÓGICA INTERACTIVA -->
+    <script>
+        // Establecer fecha mínima como el día de hoy
+        document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+
+        // Lógica dinámicas según el tipo de reserva elegida
+        function actualizarOpciones() {
+            const tipo = document.getElementById('tipoReserva').value;
+            const grupoMetodos = document.getElementById('grupoMetodos');
+            const cantidadInput = document.getElementById('cantidad');
+            const labelCantidad = document.getElementById('labelCantidad');
+            const notaCantidad = document.getElementById('notaCantidad');
+
+            if (tipo === 'cata') {
+                grupoMetodos.style.display = 'none';
+                labelCantidad.innerText = 'Número de Asistentes (Cupos max 8 por cata):';
+                cantidadInput.max = 8;
+                notaCantidad.innerText = 'Cupos limitados por sesión semanal.';
+            } else {
+                grupoMetodos.style.display = 'flex';
+                labelCantidad.innerText = 'Número de Tazas (Máximo 2 por persona):';
+                cantidadInput.max = 2;
+                if (cantidadInput.value > 2) cantidadInput.value = 2;
+                notaCantidad.innerText = 'Límite diario global: 50 tazas por jornada.';
+            }
+        }
+
+        // Manejo del envío de reserva
+        document.getElementById('reservaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const tipo = document.getElementById('tipoReserva').value;
+            const cantidad = document.getElementById('cantidad').value;
+            const fecha = document.getElementById('fecha').value;
+            
+            let detalle = tipo === 'metodo' 
+                ? document.getElementById('metodoSeleccionado').value 
+                : 'Cata Semanal';
+
+            alert(`¡Gracias, ${nombre}! \n\nHemos registrado tu solicitud de reserva:\n- Experiencia: ${detalle}\n- Cantidad: ${cantidad}\n- Fecha: ${fecha}\n\nTe contactaremos por WhatsApp para confirmación.`);
+            
+            this.reset();
+            actualizarOpciones();
+        });
+    </script>
+</body>
+</html>
