@@ -4,59 +4,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ookini</title>
+
+    <title>Ookini - Café de especialidad</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Fuente -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&display=swap" rel="stylesheet">
 </head>
 
 <body>
-<header>
 
-    <h1>Ookini</h1>
-    <h2>Café de especialidad</h2>
-    <nav>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#metodos">Metodos</a>
-        <a href="#contacto">Contacto</a>
-        <a href="#reservas">Reservas</a>
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+    <header>
+
+        <h1>Ookini</h1>
+
+        <h2>Café de especialidad</h2>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <nav>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#metodos">Métodos</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#reservas">Reservas</a>
         </nav>
-</header>
-<main>
-    <section id="metodos">
 
-    <p>Ookini significa gracias en Kansai, la región de Japon donde estan Kioto y Osaka, y donde nació el método Kyoto drip que preparamos en la barra. Es una palabra que dice mucho y se dice rapido, una forma de agradecer que no necesita ceremonia. Nos quedamos con ella porque resume algo de como entendemos este oficio. Servimos café de especialidad preparados con metodos lentos, granos seleccionados de productores que conocemos por nombre y la atención que el grano merece.</p>
-
-    <h2>Métodos de preparación</h2>
-    <h3 class="metodo-titulo">V60</h3>
-    <p>Filtrado por goteo con molienda media. El agua cae despacio sobre el café durante tres minutos y arrastra notas
-        limpias y brillantes. Es el método más versátil de la barra y el mejor para descubrir la personalidad de un
-        grano nuevo. <span class="precio">#5</span></p>
-    <h3 class="metodo-titulo">Kyoto drip</h3>
-    <p>Extracción en frío gota a gota durante ocho horas. Molienda media gruesa, agua a temperatura ambiente, paciencia
-        japonesa. El resultado es un café denso, dulce y con muy poca acidez. Lo dejamos preparándose desde la noche
-        anterior. <span class="precio">#7</span></p>
-    <h3 class="metodo-titulo">Siphon Japones</h3>
-    <p>Método de vacío con molienda media fina. El agua sube por presión, se mezcla con el café durante un minuto, y
-        baja filtrada cuando se apaga la llama. Tarda cuatro minutos en total y produce una taza limpia y aromática. <span class="precio">#8</span></p>
-    <h3 class="metodo-titulo">Prensa Francesa</h3>
-    <p>Inmersión total con molienda gruesa durante cuatro minutos. Sin filtro de papel, los aceites del café pasan a la
-        taza y construyen un cuerpo redondo y robusto. Es nuestro único método sin reserva, listo apenas lo pides. <span class="precio">#3</span></p>
-    </section>
-    <section id="reservas">
-        <p>Tazas disponibles hoy: <span id="contador-tazas">50</span></p>
-        <button id="boton-reservar">Reservar una taza</button>
-    </section>
-</main>
-
-<footer id="contacto">
-    <img src="ookini_barra_69f564f468.png" alt="Barra de Ookini, cafe de especialidad" width="250" class="imagen-Ookini"> 
-    <p class="Horarios">Abierto todos los dias, de 8 a.m. a 8 p.m</p>
-</footer>
-<script src="script.js"></script>
+    </header>
 
 
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+    <main>
+
+        <!-- =========================
+             SECCIÓN NOSOTROS
+        ========================== -->
+        <section id="nosotros">
+
+            <h2>Nosotros</h2>
+
+            <p>
+                Ookini significa gracias en Kansai, la región de Japón donde
+                están Kioto y Osaka, y donde nació el método Kyoto drip que
+                preparamos en la barra.
+            </p>
+
+            <p>
+                Es una palabra que dice mucho y se dice rápido, una forma de
+                agradecer que no necesita ceremonia.
+            </p>
+
+            <p>
+                Nos quedamos con ella porque resume algo de cómo entendemos
+                este oficio.
+            </p>
+
+            <p>
+                Servimos café de especialidad preparados con métodos lentos,
+                granos seleccionados de productores que conocemos por nombre
+                y la atención que el grano merece.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             SECCIÓN MÉTODOS
+        ========================== -->
+        <section id="metodos">
+
+            <h2>Métodos de preparación</h2>
+
+
+            <!-- V60 -->
+            <h3 class="metodo-titulo">V60</h3>
+
+            <p>
+                Filtrado por goteo con molienda media. El agua cae despacio
+                sobre el café durante tres minutos y arrastra notas limpias
+                y brillantes.
+
+                Es el método más versátil de la barra y el mejor para descubrir
+                la personalidad de un grano nuevo.
+
+                <span class="precio">#5</span>
+            </p>
+
+
+            <!-- KYOTO DRIP -->
+            <h3 class="metodo-titulo">Kyoto drip</h3>
+
+            <p>
+                Extracción en frío gota a gota durante ocho horas. Molienda
+                media gruesa, agua a temperatura ambiente, paciencia japonesa.
+
+                El resultado es un café denso, dulce y con muy poca acidez.
+
+                Lo dejamos preparándose desde la noche anterior.
+
+                <span class="precio">#7</span>
+            </p>
+
+
+            <!-- SIPHON -->
+            <h3 class="metodo-titulo">Siphon Japonés</h3>
+
+            <p>
+                Método de vacío con molienda media fina. El agua sube por
+                presión, se mezcla con el café durante un minuto, y baja
+                filtrada cuando se apaga la llama.
+
+                Tarda cuatro minutos en total y produce una taza limpia
+                y aromática.
+
+                <span class="precio">#8</span>
+            </p>
+
+
+            <!-- PRENSA FRANCESA -->
+            <h3 class="metodo-titulo">Prensa Francesa</h3>
+
+            <p>
+                Inmersión total con molienda gruesa durante cuatro minutos.
+
+                Sin filtro de papel, los aceites del café pasan a la taza
+                y construyen un cuerpo redondo y robusto.
+
+                Es nuestro único método sin reserva, listo apenas lo pides.
+
+                <span class="precio">#3</span>
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             SECCIÓN RESERVAS
+        ========================== -->
+        <section id="reservas" class="reservation-section">
+
+            <h2 class="section-title">
+                Reserva tu taza
+            </h2>
+
+            <p class="section-subtitle">
+                Reserva tu espacio en Ookini y disfruta nuestro café de
+                especialidad.
+            </p>
+
+
+            <!-- FORMULARIO -->
+            <form class="booking-form" id="form-reserva">
+
+
+                <!-- NOMBRE -->
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ingresa tu nombre"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FECHA -->
+                <div class="form-group">
+
+                    <label for="fecha">
+                        Fecha de reserva
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- HORA -->
+                <div class="form-group">
+
+                    <label for="hora">
+                        Hora
+                    </label>
+
+                    <input
+                        type="time"
+                        id="hora"
+                        name="hora"
+                        min="08:00"
+                        max="20:00"
+                        required
+                    >
+
+                    <span class="info-note">
+                        Horario de atención: 8:00 a.m. - 8:00 p.m.
+                    </span>
+
+                </div>
+
+
+                <!-- NÚMERO DE PERSONAS -->
+                <div class="form-group">
+
+                    <label for="personas">
+                        Número de personas
+                    </label>
+
+                    <select
+                        id="personas"
+                        name="personas"
+                        required
+                    >
+
+                        <option value="">
+                            Selecciona una opción
+                        </option>
+
+                        <option value="1">
+                            1 persona
+                        </option>
+
+                        <option value="2">
+                            2 personas
+                        </option>
+
+                        <option value="3">
+                            3 personas
+                        </option>
+
+                        <option value="4">
+                            4 personas
+                        </option>
+
+                        <option value="5">
+                            5 personas
+                        </option>
+
+                        <option value="6">
+                            6 personas
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TAZAS DISPONIBLES -->
+                <p class="info-note">
+                    Tazas disponibles hoy:
+                    <strong>
+                        <span id="contador-tazas">50</span>
+                    </strong>
+                </p>
+
+
+                <!-- BOTÓN RESERVAR -->
+                <button
+                    type="submit"
+                    class="btn-submit"
+                    id="boton-reservar"
+                >
+                    Reservar una taza
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+    <footer id="contacto">
+
+        <img
+            src="ookini_barra_69f564f468.png"
+            alt="Barra de Ookini, café de especialidad"
+            width="250"
+            class="imagen-Ookini"
+        >
+
+        <p>
+            <strong>Horarios:</strong>
+            Abierto todos los días, de 8 a.m. a 8 p.m.
+        </p>
+
+        <p>
+            <strong>Dirección:</strong>
+            Cra 3b # 11-15, Pasto
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
 </body>
 
 </html>
