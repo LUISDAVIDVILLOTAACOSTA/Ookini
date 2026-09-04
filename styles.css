@@ -18,7 +18,7 @@ header {
             rgba(90, 91, 92, 0.35),
             rgba(81, 85, 85, 0.418)
         ),
-        url("fondo-cafe.jpg");
+        url('img/fondo-cafe.jpg');
 
     background-size: cover;
     background-position: center;
